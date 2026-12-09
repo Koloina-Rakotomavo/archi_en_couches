@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détails de l’opération | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1>Consultation d'une opération</h1>
+<dl class="row"><dt class="col-sm-3">Compte</dt><dd class="col-sm-9" th:text="${operation.produitBancaire.numeroCompte}"></dd>
+<dt class="col-sm-3">Date</dt><dd class="col-sm-9" th:text="${#dates.format(operation.dateOperation, 'dd/MM/yyyy')}"></dd>
+<dt class="col-sm-3">Libellé</dt><dd class="col-sm-9" th:text="${operation.libelle}"></dd>
+<dt class="col-sm-3">Montant</dt><dd class="col-sm-9" th:text="${operation.montant}"></dd>
+<dt class="col-sm-3">Type</dt><dd class="col-sm-9" th:text="${operation.type}"></dd></dl>
+<a class="btn btn-primary" th:href="@{/operation(produitBancaireId=${operation.produitBancaire.id})}">Revenir aux opérations</a></main>
+</body>
+</html>

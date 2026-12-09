@@ -111,4 +111,5 @@ public abstract class Personne {
     public int hashCode() {
         return Objects.hashCode(adresse);
     }
+    public abstract String nomComplet();
 }

@@ -42,4 +42,8 @@ public class OperationServiceImpl implements OperationService {
         operationRepository.findById(id).orElseThrow();
         operationRepository.deleteById(id);
     }
+    @Override
+    public List<Operation> findAllByProduitBancaireIdOrderByDateOperationDesc(Long produitId) {
+        return operationRepository.findAllByProduitBancaire_IdOrderByDateOperationDescIdDesc(produitId);
+    }
 }

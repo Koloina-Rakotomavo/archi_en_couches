@@ -19,4 +19,6 @@ public interface ProduitBancaireRepository extends JpaRepository<ProduitBancaire
             + "and lower(p.typeProduit.intitule) = lower(:intitule)")
     Optional<ProduitBancaire> verrouillerCompte(@Param("numeroCompte") String numeroCompte,
                                                @Param("intitule") String intitule);
+    List<ProduitBancaire> findByNumeroCompteStartingWithIgnoreCaseOrderByNumeroCompteAsc(String prefix);
+    Optional<ProduitBancaire> findFirstByNumeroCompteIgnoreCase(String numeroCompte);
 }

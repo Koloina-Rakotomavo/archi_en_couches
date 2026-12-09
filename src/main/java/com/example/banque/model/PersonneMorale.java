@@ -76,6 +76,7 @@ public class PersonneMorale extends Personne {
                 "}\n";
     }
 
+    @Override
     public String nomComplet() {
         return raisonSociale;
     }

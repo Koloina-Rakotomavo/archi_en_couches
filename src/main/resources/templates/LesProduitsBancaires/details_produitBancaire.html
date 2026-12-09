@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détails du produit | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1>Consultation d'un produit bancaire</h1>
+<dl class="row"><dt class="col-sm-3">Numéro de compte</dt><dd class="col-sm-9" th:text="${produitBancaire.numeroCompte}"></dd>
+<dt class="col-sm-3">Solde courant</dt><dd class="col-sm-9" th:text="${produitBancaire.solde_courant}"></dd>
+<dt class="col-sm-3">Type</dt><dd class="col-sm-9" th:text="${produitBancaire.typeProduit != null ? produitBancaire.typeProduit.intitule : 'Non défini'}"></dd>
+<dt class="col-sm-3">Titulaires</dt><dd class="col-sm-9"><span class="d-block" th:each="p : ${produitBancaire.clientBancaire.personnes}" th:text="${p.nomComplet()}"></span></dd></dl>
+<a class="btn btn-primary" th:href="@{/operation(produitBancaireId=${produitBancaire.id})}">Voir les opérations</a>
+<a class="btn btn-secondary" th:href="@{/produitBancaire}">Retour aux produits</a></main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Éditer un type | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1 th:text="${typeProduit.id == null ? 'Création d’un type de produit' : 'Modification d’un type de produit'}"></h1>
+<form class="card card-body mx-auto" style="max-width: 640px" method="post" th:action="@{/typeProduit/save/}" th:object="${typeProduit}">
+<input type="hidden" th:field="*{id}">
+<label class="form-label" for="intitule">Intitulé</label>
+<input class="form-control mb-3" id="intitule" required th:field="*{intitule}">
+<label class="form-label" for="tauxInteretAgios">Taux intérêt / agios</label>
+<input class="form-control mb-3" type="number" step="any" id="tauxInteretAgios" required th:field="*{tauxInteretAgios}">
+<label class="form-label" for="cotisationCarte">Cotisation carte</label>
+<input class="form-control mb-3" type="number" step="any" id="cotisationCarte" required th:field="*{cotisationCarte}">
+<div><button class="btn btn-primary" type="submit">Enregistrer</button> <a class="btn btn-secondary" th:href="@{/typeProduit}">Annuler</a></div>
+</form></main>
+</body>
+</html>

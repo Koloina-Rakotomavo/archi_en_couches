@@ -42,4 +42,13 @@ public class ProduitBancaireServiceImpl implements ProduitBancaireService {
         produitBancaireRepository.findById(id).orElseThrow();
         produitBancaireRepository.deleteById(id);
     }
+    @Override
+    public List<ProduitBancaire> findByNumeroCompteStartingWithIgnoreCase(String prefix) {
+        return produitBancaireRepository.findByNumeroCompteStartingWithIgnoreCaseOrderByNumeroCompteAsc(prefix);
+    }
+
+    @Override
+    public ProduitBancaire findFirstByNumeroCompteIgnoreCase(String numeroCompte) {
+        return produitBancaireRepository.findFirstByNumeroCompteIgnoreCase(numeroCompte).orElse(null);
+    }
 }

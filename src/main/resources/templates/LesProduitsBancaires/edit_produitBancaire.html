@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Éditer un produit | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1 th:text="${produitBancaire.id == null ? 'Création d’un produit bancaire' : 'Modification d’un produit bancaire'}"></h1>
+<form class="card card-body mx-auto" style="max-width:640px" method="post" th:action="@{/produitBancaire/save/}">
+<input type="hidden" name="id" th:value="${produitBancaire.id}">
+<label class="form-label" for="numeroCompte">Numéro de compte</label>
+<input class="form-control mb-3" id="numeroCompte" name="numeroCompte" th:value="${produitBancaire.numeroCompte}" required>
+<label class="form-label" for="solde">Solde courant</label>
+<input class="form-control mb-3" id="solde" name="solde" type="number" step="any" th:value="${produitBancaire.solde_courant}" required>
+<label class="form-label" for="typeId">Type de produit</label>
+<select class="form-select mb-3" id="typeId" name="typeId" required><option value="">Choisir un type</option>
+<option th:each="tp : ${listeTypeProduit}" th:value="${tp.id}" th:text="${tp.intitule}"
+th:selected="${produitBancaire.typeProduit != null and produitBancaire.typeProduit.id == tp.id}"></option></select>
+<label class="form-label" for="clientId">Client bancaire</label>
+<select class="form-select mb-3" id="clientId" name="clientId" required><option value="">Choisir un client</option>
+<option th:each="cb : ${listeClientBancaire}" th:value="${cb.id}" th:text="${'Client n°' + cb.id}"
+th:selected="${produitBancaire.clientBancaire != null and produitBancaire.clientBancaire.id == cb.id}"></option></select>
+<div><button class="btn btn-primary" type="submit">Enregistrer</button> <a class="btn btn-secondary" th:href="@{/produitBancaire}">Annuler</a></div></form></main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1>Bienvenue dans l'espace de gestion des clients.</h1>
+<p class="text-secondary">Application bancaire — Architecture en couches</p>
+<div class="row g-3">
+    <div class="col-md-4"><a class="btn btn-primary w-100" th:href="@{/typeProduit}">Types de produits</a></div>
+    <div class="col-md-4"><a class="btn btn-primary w-100" th:href="@{/produitBancaire}">Produits bancaires</a></div>
+    <div class="col-md-4"><a class="btn btn-primary w-100" th:href="@{/operation}">Opérations bancaires</a></div>
+</div></main>
+</body>
+</html>

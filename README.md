@@ -17,7 +17,7 @@ Projet pédagogique Java du Master MIAGE : gestion des données bancaires, persi
 | Postman | Requêtes HTTP et tests de l'API | [Postman](https://www.postman.com/downloads/) |
 | Git | Versionnement | [Git](https://git-scm.com/downloads) |
 
-Spring Data JPA, Hibernate, le pilote MySQL, Spring MVC, Thymeleaf, DevTools et les dépendances de test sont téléchargés automatiquement par Maven. Inutile de les installer séparément. Thymeleaf figure dans le POM mais aucune interface graphique n'est nécessaire pour tester l'API REST.
+Spring Data JPA, Hibernate, le pilote MySQL, Spring MVC, Thymeleaf, DevTools et les dépendances de test sont téléchargés automatiquement par Maven. Inutile de les installer séparément. Thymeleaf est utilisé par le front MVC ; l'API REST reste testable indépendamment.
 
 Vérifier le JDK et Git dans un terminal :
 
@@ -118,7 +118,22 @@ Sur les données initiales de démonstration, les soldes attendus sont 899.75 et
 | Classes rouges dans IntelliJ | Recharger les projets Maven, contrôler le JDK et la connexion réseau. |
 | 404 dans Postman | Vérifier le port, la casse exacte du chemin, le numéro de compte et le démarrage complet. |
 
-## 8. Aller plus loin
+## 8. Interface MVC (fin du TD)
+
+Après démarrage, ouvrir http://localhost:8080/ dans un navigateur. Recharger Maven pour Bootstrap 5.3.8 (WebJars).
+
+| URL | Fonction |
+|---|---|
+| / | Accueil et navigation commune |
+| /typeProduit | Liste, création, modification et suppression des types |
+| /operation | Recherche de compte, liste, détails et CRUD des opérations |
+| /produitBancaire | Liste, détails et CRUD des produits bancaires |
+
+Pour tester les opérations, saisir MOBILE ou MOBILE001 et sélectionner le compte. La liste déroulante de secours reste disponible si jQuery CDN n'est pas accessible. Les modifications d'opérations reproduisent le CRUD pédagogique et ne recalculent pas le solde (le virement REST possède sa propre logique métier). Suppression d'un type utilisé bloquée ; suppression d'un produit avec confirmation (composition des opérations). Les liens clients/personnes sont désactivés : ces vues ne sont pas demandées dans le TD fourni.
+
+Différences par rapport au TD : packages com.example.banque, propriétés existantes libelle/type/solde_courant, Bootstrap 5 unique avec URLs WebJars versionnées (pas de locator nécessaire), contrôleurs sans état partagé entre utilisateurs et suppressions via POST. Dans IntelliJ : Settings > Build, Execution, Deployment > Compiler > Build project automatically ; dans la configuration Run, choisir Update classes and resources si disponible. Voir [le guide MVC](docs/MVC.md).
+
+## 9. Aller plus loin
 
 - [Architecture, modèle de données, historique des commits et explications](docs/ARCHITECTURE.md)
 - [Historique GitHub](https://github.com/Koloina-Rakotomavo/archi_en_couches/commits/main/)

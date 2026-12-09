@@ -9,4 +9,5 @@ public interface OperationService {
     public Operation getOperationById(Long id);
     public Operation updateOperation(Operation operation);
     public void deleteOperationById(Long id);
+    List<Operation> findAllByProduitBancaireIdOrderByDateOperationDesc(Long produitId);
 }

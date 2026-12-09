@@ -48,4 +48,8 @@ public class PersonnePhysique extends Personne {
                 ", adresse='" + adresse + '\'' +
                 '}';
     }
+    @Override
+    public String nomComplet() {
+        return (nom + " " + (prenom == null ? "" : prenom)).trim();
+    }
 }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Éditer une opération | Ma banque</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    
+</head>
+<body>
+<div th:replace="~{common/menu_bar :: menubar}"></div>
+<main class="container py-4">
+<div th:if="${erreur}" class="alert alert-danger" th:text="${erreur}"></div>
+<h1 th:text="${operation.id == null ? 'Création d’une opération' : 'Modification d’une opération'}"></h1>
+<p th:text="${produitBancaire.numeroCompte}"></p>
+<form class="card card-body mx-auto" style="max-width:640px" method="post" th:action="@{/operation/save/}" th:object="${operation}">
+<input type="hidden" th:field="*{id}">
+<input type="hidden" name="produitBancaireId" th:value="${produitBancaire.id}">
+<label class="form-label" for="dateOperation">Date de l'opération</label>
+<input class="form-control mb-3" id="dateOperation" name="dateOperation" type="date" th:value="${dateSaisie}" required>
+<label class="form-label" for="libelle">Libellé</label>
+<input class="form-control mb-3" id="libelle" th:field="*{libelle}">
+<label class="form-label" for="montant">Montant</label>
+<input class="form-control mb-3" id="montant" th:field="*{montant}" type="number" step="any" required>
+<label class="form-label" for="type">Type d'opération</label>
+<input class="form-control mb-3" id="type" th:field="*{type}" required>
+<div><button class="btn btn-primary" type="submit">Enregistrer</button>
+<a class="btn btn-secondary" th:href="@{/operation(produitBancaireId=${produitBancaire.id})}">Annuler</a></div>
+</form></main>
+</body>
+</html>

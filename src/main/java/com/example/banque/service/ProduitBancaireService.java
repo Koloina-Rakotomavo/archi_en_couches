@@ -9,4 +9,6 @@ public interface ProduitBancaireService {
     public ProduitBancaire getProduitBancaireById(Long id);
     public ProduitBancaire updateProduitBancaire(ProduitBancaire produitBancaire);
     public void deleteProduitBancaireById(Long id);
+    List<ProduitBancaire> findByNumeroCompteStartingWithIgnoreCase(String prefix);
+    ProduitBancaire findFirstByNumeroCompteIgnoreCase(String numeroCompte);
 }
